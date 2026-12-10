@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms><ImplicitUsings>disable</ImplicitUsings><Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest><Version>0.3.4</Version>
+    <Product>XA Python Monitor</Product>
+    <Title>XA Python Monitor</Title>
+    <AssemblyTitle>XA Python Monitor</AssemblyTitle>
+    <Authors>xa-btc</Authors>
+    <Company>xa-btc</Company>
+    <Description>Windows desktop supervision for Python scripts.</Description>
+    <RepositoryUrl>https://github.com/xa-btc/xa-python-monitor</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://xadocs.com/apps/xa-python-monitor/</PackageProjectUrl>
+    <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
+    <RuntimeFrameworkVersion Condition="'$(SelfContained)' == 'true' and '$(RuntimeFrameworkVersion)' == ''">8.0.33</RuntimeFrameworkVersion>
+    <ApplicationIcon>assets\icons\windows\app.ico</ApplicationIcon>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="src\*.cs" /></ItemGroup>
+  <ItemGroup><Resource Include="assets\icons\windows\app.ico" /></ItemGroup>
+  <ItemGroup><FrameworkReference Include="Microsoft.AspNetCore.App" /></ItemGroup>
+
+  <Target Name="VerifyPublishedWindowsIcon" AfterTargets="Publish" Condition="'$(OS)' == 'Windows_NT'">
+    <Exec Command="powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)/tools/verify_windows_icon.ps1&quot; -Executable &quot;$(PublishDir)/PythonMonitor.exe&quot;" />
+  </Target>
+</Project>
